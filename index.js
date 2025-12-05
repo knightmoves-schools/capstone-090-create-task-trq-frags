@@ -72,3 +72,16 @@ function drawAllCards(){
 }
 
 drawAllCards();
+
+document.getElementById('task-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const description = document.getElementById('task-description').value;
+    const status = document.getElementById('task-status').value;
+    
+    tasks.push(new Task(description, status));
+    
+    drawAllCards();
+    
+    document.getElementById('task-description').value = '';
+});
